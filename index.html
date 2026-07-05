@@ -150,13 +150,9 @@
 
     .toolbar {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 10px;
       margin-top: 18px;
-    }
-
-    .toolbar .wide {
-      grid-column: 1 / -1;
     }
 
     .status {
@@ -448,7 +444,7 @@
       <aside class="panel no-print" aria-label="検索条件">
         <div class="step">
           <label for="dateInput">1. 日にち検索</label>
-          <input id="dateInput" type="text" inputmode="numeric" value="7/22" placeholder="例: 7/22 または 2026-07-22">
+          <input id="dateInput" type="text" inputmode="numeric" value="" placeholder="例: 7/22 または 2026-07-22">
           <div class="hint">設置予定日から一致する店舗を絞り込みます。</div>
         </div>
 
@@ -461,9 +457,7 @@
         <div class="status" id="selectionStatus"></div>
 
         <div class="toolbar">
-          <button id="printBtn" type="button">印刷 / PDF保存</button>
           <button id="shareBtn" class="secondary" type="button">共有</button>
-          <button id="resetBtn" class="secondary wide" type="button">7/22 守谷店を表示</button>
         </div>
       </aside>
 
@@ -605,6 +599,7 @@
     }
 
     function populateStores(preferredName) {
+      const target = normalizeDate(els.dateInput.value);
       const matches = matchedRows();
       const source = matches.length ? matches : rows;
       els.storeSelect.innerHTML = source.map(row => {
@@ -612,9 +607,11 @@
         return `<option value="${row.excelRow}"${selected}>${escapeHtml(row["薬局名"])}（Excel ${row.excelRow}行目）</option>`;
       }).join("");
 
-      els.matchHint.textContent = matches.length
-        ? `${displayDate(normalizeDate(els.dateInput.value))} は ${matches.length} 店舗あります。`
-        : "一致する日付がないため、全店舗を表示しています。";
+      els.matchHint.textContent = !target
+        ? "日付未指定のため、全店舗を表示しています。"
+        : matches.length
+          ? `${displayDate(target)} は ${matches.length} 店舗あります。`
+          : "一致する日付がないため、全店舗を表示しています。";
 
       if (preferredName) {
         const option = [...els.storeSelect.options].find(opt => {
@@ -718,15 +715,9 @@
 
     els.storeSelect.addEventListener("change", renderReport);
     els.rawSearch.addEventListener("input", renderRawTable);
-    document.getElementById("printBtn").addEventListener("click", () => window.print());
     document.getElementById("shareBtn").addEventListener("click", shareReport);
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      els.dateInput.value = "7/22";
-      populateStores("カワチ薬局守谷店");
-      renderReport();
-    });
 
-    populateStores("カワチ薬局守谷店");
+    populateStores();
     renderReport();
   </script>
 </body>
