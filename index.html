@@ -3,1021 +3,731 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>数秘術でサービスの深度と独自性を高めるLP</title>
-  <meta name="description" content="コーチ、コンサルタント、カウンセラー、講師のための数秘術導入提案LP。既存サービスに数秘術を取り入れ、自己理解・提案精度・継続率を高める新しい提供価値を紹介します。">
+  <title>カワチ薬品 店舗情報出力</title>
+  <script src="assets/kawachi-data.js"></script>
   <style>
     :root {
       color-scheme: light;
-      --ink: #18222f;
-      --muted: #66717e;
-      --paper: #fbfaf7;
-      --line: #d9d2c5;
-      --white: #ffffff;
-      --teal: #1b7f79;
-      --teal-dark: #105e5b;
-      --coral: #c94f43;
-      --gold: #b88521;
-      --violet: #6250a4;
-      --shadow: 0 24px 60px rgba(24, 34, 47, .12);
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --ink: #17202e;
+      --muted: #667085;
+      --line: #d8dee8;
+      --blue: #1f5fbf;
+      --blue-dark: #15498f;
+      --green: #16794c;
+      --amber: #a15c07;
+      --soft-blue: #eaf2ff;
+      --soft-green: #eaf7f0;
+      --shadow: 0 18px 40px rgba(21, 34, 54, .10);
       --radius: 8px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
+      min-width: 320px;
+      background: var(--bg);
       color: var(--ink);
-      background: var(--paper);
       font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, system-ui, sans-serif;
-      line-height: 1.75;
+      line-height: 1.6;
     }
 
-    a {
-      color: inherit;
+    button, input, select {
+      font: inherit;
+    }
+
+    button, a.button {
+      min-height: 42px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 9px 14px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
       text-decoration: none;
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      border-bottom: 1px solid rgba(217, 210, 197, .72);
-      background: rgba(251, 250, 247, .92);
-      backdrop-filter: blur(14px);
-    }
-
-    .nav {
-      width: min(1120px, calc(100% - 40px));
-      min-height: 68px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      letter-spacing: 0;
-      white-space: nowrap;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      background: var(--white);
-      color: var(--teal);
-      font-weight: 900;
-      box-shadow: 0 8px 18px rgba(27, 127, 121, .12);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      color: var(--muted);
-      font-size: 14px;
-      white-space: nowrap;
-    }
-
-    .nav-links a:hover {
-      color: var(--teal-dark);
-    }
-
-    .button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 46px;
-      padding: 0 18px;
-      border: 1px solid transparent;
-      border-radius: var(--radius);
-      font-weight: 800;
-      line-height: 1.2;
-      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      white-space: nowrap;
     }
 
-    .button svg {
-      width: 18px;
-      height: 18px;
-      flex: 0 0 auto;
+    button:hover, a.button:hover {
+      background: var(--blue-dark);
     }
 
-    .button-primary {
-      background: var(--teal);
-      color: var(--white);
-      box-shadow: 0 14px 30px rgba(27, 127, 121, .22);
-    }
-
-    .button-primary:hover {
-      transform: translateY(-2px);
-      background: var(--teal-dark);
-      box-shadow: 0 18px 36px rgba(27, 127, 121, .26);
-    }
-
-    .button-secondary {
+    button.secondary, a.button.secondary {
+      background: #fff;
       color: var(--ink);
-      background: var(--white);
       border-color: var(--line);
     }
 
-    .button-secondary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px rgba(24, 34, 47, .09);
+    button.secondary:hover, a.button.secondary:hover {
+      background: #f8fafc;
     }
 
-    .hero {
-      position: relative;
-      min-height: calc(100vh - 68px);
-      overflow: hidden;
-      background:
-        linear-gradient(90deg, rgba(251, 250, 247, .98) 0%, rgba(251, 250, 247, .94) 44%, rgba(251, 250, 247, .2) 100%),
-        url("assets/numerology-service-map.svg") center right / min(920px, 72vw) auto no-repeat,
-        #f7f0e5;
-    }
-
-    .hero-inner {
-      width: min(1120px, calc(100% - 40px));
-      min-height: calc(100vh - 68px);
+    .app {
+      width: min(1180px, calc(100% - 32px));
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 630px) 1fr;
+      padding: 24px 0 40px;
+    }
+
+    .topbar {
+      display: flex;
       align-items: center;
-      padding: 76px 0 112px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--teal-dark);
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 34px;
-      height: 2px;
-      background: var(--coral);
-    }
-
-    h1,
-    h2,
-    h3,
-    p {
-      margin-top: 0;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
     }
 
     h1 {
-      margin-bottom: 24px;
-      font-size: clamp(38px, 5vw, 68px);
-      line-height: 1.08;
-      letter-spacing: 0;
-    }
-
-    .hero-copy {
-      max-width: 590px;
-      margin-bottom: 32px;
-      color: #43505d;
-      font-size: clamp(16px, 2vw, 20px);
-      line-height: 1.9;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 34px;
-    }
-
-    .hero-proof {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      max-width: 610px;
-    }
-
-    .proof-item {
-      min-height: 96px;
-      padding: 16px;
-      border: 1px solid rgba(217, 210, 197, .86);
-      border-radius: var(--radius);
-      background: rgba(255, 255, 255, .72);
-      backdrop-filter: blur(10px);
-    }
-
-    .proof-item strong {
-      display: block;
-      color: var(--teal-dark);
-      font-size: 22px;
-      line-height: 1.1;
-    }
-
-    .proof-item span {
-      display: block;
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    section {
-      padding: 88px 0;
-    }
-
-    .section-inner {
-      width: min(1120px, calc(100% - 40px));
-      margin: 0 auto;
-    }
-
-    .section-heading {
-      display: grid;
-      grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
-      gap: 52px;
-      align-items: end;
-      margin-bottom: 42px;
-    }
-
-    .section-heading h2 {
-      margin-bottom: 0;
-      font-size: clamp(28px, 4vw, 46px);
-      line-height: 1.22;
-      letter-spacing: 0;
-    }
-
-    .section-heading p {
-      margin-bottom: 0;
-      color: var(--muted);
-    }
-
-    .problem-band {
-      background: #ffffff;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .problem-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .problem {
-      min-height: 226px;
-      padding: 26px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #fbfaf7;
-    }
-
-    .number-label {
-      display: inline-grid;
-      place-items: center;
-      width: 38px;
-      height: 38px;
-      margin-bottom: 22px;
-      border-radius: 50%;
-      color: var(--white);
-      background: var(--coral);
-      font-weight: 900;
-    }
-
-    .problem h3,
-    .service h3,
-    .step h3,
-    .voice h3 {
-      margin-bottom: 10px;
-      font-size: 20px;
-      line-height: 1.35;
-      letter-spacing: 0;
-    }
-
-    .problem p,
-    .service p,
-    .step p,
-    .voice p,
-    .offer-list p {
-      margin-bottom: 0;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .solution {
-      background: #f2f6f2;
-    }
-
-    .split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .insight-panel {
-      padding: 28px;
-      border: 1px solid rgba(27, 127, 121, .24);
-      border-radius: var(--radius);
-      background: var(--white);
-      box-shadow: var(--shadow);
-    }
-
-    .chart {
-      display: grid;
-      gap: 14px;
-    }
-
-    .chart-row {
-      display: grid;
-      grid-template-columns: 96px 1fr 46px;
-      gap: 12px;
-      align-items: center;
-      color: #42505d;
-      font-size: 14px;
-    }
-
-    .bar {
-      height: 12px;
-      overflow: hidden;
-      border-radius: 999px;
-      background: #e5ebe7;
-    }
-
-    .bar span {
-      display: block;
-      height: 100%;
-      border-radius: inherit;
-    }
-
-    .bar.teal span {
-      width: 84%;
-      background: var(--teal);
-    }
-
-    .bar.gold span {
-      width: 72%;
-      background: var(--gold);
-    }
-
-    .bar.coral span {
-      width: 66%;
-      background: var(--coral);
-    }
-
-    .bar.violet span {
-      width: 78%;
-      background: var(--violet);
-    }
-
-    .quote {
-      margin: 24px 0 0;
-      padding: 20px;
-      border-left: 4px solid var(--teal);
-      background: #f8faf8;
-      color: #3a4652;
-      font-weight: 700;
-      line-height: 1.7;
-    }
-
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .service {
-      min-height: 260px;
-      padding: 26px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--white);
-    }
-
-    .service-icon {
-      width: 48px;
-      height: 48px;
-      margin-bottom: 22px;
-      display: grid;
-      place-items: center;
-      border-radius: var(--radius);
-      background: #ecf5f4;
-      color: var(--teal);
-    }
-
-    .service-icon svg {
-      width: 25px;
-      height: 25px;
-    }
-
-    .dark-band {
-      color: var(--white);
-      background: #22313d;
-    }
-
-    .dark-band .section-heading p,
-    .dark-band .step p {
-      color: rgba(255, 255, 255, .72);
-    }
-
-    .dark-band .eyebrow {
-      color: #9ddbd4;
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .step {
-      min-height: 260px;
-      padding: 24px;
-      border: 1px solid rgba(255, 255, 255, .18);
-      border-radius: var(--radius);
-      background: rgba(255, 255, 255, .06);
-    }
-
-    .step-number {
-      margin-bottom: 24px;
-      color: #e5b653;
-      font-size: 28px;
-      font-weight: 900;
-      line-height: 1;
-    }
-
-    .offer {
-      background: var(--white);
-    }
-
-    .offer-box {
-      display: grid;
-      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .offer-lead {
-      padding: 36px;
-      color: var(--white);
-      background: #1b7f79;
-    }
-
-    .offer-lead h2 {
-      margin-bottom: 16px;
-      font-size: clamp(26px, 4vw, 40px);
+      margin: 0;
+      font-size: clamp(24px, 3vw, 34px);
       line-height: 1.25;
       letter-spacing: 0;
     }
 
-    .offer-lead p {
-      margin-bottom: 0;
-      color: rgba(255, 255, 255, .84);
-    }
-
-    .offer-list {
-      display: grid;
-      gap: 1px;
-      background: var(--line);
-    }
-
-    .offer-item {
-      display: grid;
-      grid-template-columns: 34px 1fr;
-      gap: 16px;
-      padding: 24px 28px;
-      background: var(--white);
-    }
-
-    .check {
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: #f1f8f7;
-      color: var(--teal);
-      font-weight: 900;
-    }
-
-    .offer-item h3 {
-      margin-bottom: 4px;
-      font-size: 18px;
-      line-height: 1.35;
-      letter-spacing: 0;
-    }
-
-    .voices {
-      background: #f7f0e5;
-    }
-
-    .voice-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .voice {
-      min-height: 220px;
-      padding: 26px;
-      border: 1px solid rgba(184, 133, 33, .28);
-      border-radius: var(--radius);
-      background: rgba(255, 255, 255, .72);
-    }
-
-    .voice small {
-      display: block;
-      margin-top: 22px;
-      color: var(--gold);
-      font-weight: 800;
-    }
-
-    .cta {
-      position: relative;
-      overflow: hidden;
-      color: var(--white);
-      background:
-        linear-gradient(120deg, rgba(34, 49, 61, .94), rgba(27, 127, 121, .9)),
-        url("assets/numerology-service-map.svg") center / 880px auto no-repeat;
-      text-align: center;
-    }
-
-    .cta .section-inner {
-      max-width: 820px;
-    }
-
-    .cta h2 {
-      margin-bottom: 18px;
-      font-size: clamp(30px, 4vw, 48px);
-      line-height: 1.22;
-      letter-spacing: 0;
-    }
-
-    .cta p {
-      margin: 0 auto 30px;
-      max-width: 680px;
-      color: rgba(255, 255, 255, .82);
-    }
-
-    .cta .button-secondary {
-      border-color: rgba(255, 255, 255, .52);
-      color: var(--white);
-      background: rgba(255, 255, 255, .12);
-    }
-
-    .site-footer {
-      padding: 30px 0;
-      border-top: 1px solid var(--line);
+    .meta {
       color: var(--muted);
-      background: var(--paper);
       font-size: 13px;
+      margin-top: 4px;
     }
 
-    .footer-inner {
-      width: min(1120px, calc(100% - 40px));
-      margin: 0 auto;
+    .layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .layout > section {
+      min-width: 0;
+    }
+
+    .panel, .report, .source-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .panel {
+      padding: 18px;
+      position: sticky;
+      top: 14px;
+    }
+
+    .step {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .step label {
+      color: #344054;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input, select {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .toolbar .wide {
+      grid-column: 1 / -1;
+    }
+
+    .status {
+      border-radius: 8px;
+      background: var(--soft-blue);
+      color: #123d77;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .report {
+      overflow: hidden;
+    }
+
+    .report-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      padding: 22px 24px;
+      background: linear-gradient(90deg, #123d77, #1f5fbf);
+      color: #fff;
+    }
+
+    .report-header h2 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 31px);
+      letter-spacing: 0;
+      line-height: 1.25;
+    }
+
+    .report-header .date {
+      text-align: right;
+      font-weight: 700;
+      min-width: 150px;
+    }
+
+    .row-badge {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 10px;
+      background: rgba(255, 255, 255, .18);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .report-body {
+      padding: 22px 24px 24px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .summary-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fbfcff;
+      min-width: 0;
+    }
+
+    .summary-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .summary-item strong {
+      display: block;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+      font-size: 17px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: minmax(150px, 42%) 1fr;
+      min-height: 44px;
+      border-bottom: 1px solid var(--line);
+      min-width: 0;
+    }
+
+    .info-row:nth-last-child(-n+2) {
+      border-bottom: 0;
+    }
+
+    .info-row dt, .info-row dd {
+      margin: 0;
+      padding: 10px 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .info-row dt {
+      background: #f6f8fb;
+      color: #3d4a5c;
+      font-weight: 700;
+      border-right: 1px solid var(--line);
+    }
+
+    .empty {
+      color: #98a2b3;
+    }
+
+    .source-panel {
+      margin-top: 18px;
+      overflow: hidden;
+    }
+
+    .source-head {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .source-head h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      max-height: 520px;
+      width: 100%;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 1600px;
+      font-size: 12px;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      padding: 7px 8px;
+      text-align: left;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #eef3fb;
+      color: #344054;
+      font-weight: 700;
+    }
+
+    tbody tr.selected-source {
+      background: var(--soft-green);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: #101828;
+      color: #fff;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+      z-index: 10;
+    }
+
+    .toast.show {
+      opacity: 1;
     }
 
     @media (max-width: 900px) {
-      .nav-links a {
-        display: none;
-      }
-
-      .hero {
-        background:
-          linear-gradient(180deg, rgba(251, 250, 247, .98) 0%, rgba(251, 250, 247, .9) 58%, rgba(251, 250, 247, .3) 100%),
-          url("assets/numerology-service-map.svg") bottom center / 780px auto no-repeat,
-          #f7f0e5;
-      }
-
-      .hero-inner,
-      .section-heading,
-      .split,
-      .offer-box {
+      .layout {
         grid-template-columns: 1fr;
       }
 
-      .hero-inner {
-        min-height: auto;
-        padding: 64px 0 300px;
+      .panel {
+        position: static;
       }
 
-      .problem-grid,
-      .steps,
-      .voice-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .summary-grid, .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-row:nth-last-child(-n+2) {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .report-header {
+        grid-template-columns: 1fr;
+      }
+
+      .report-header .date {
+        text-align: left;
       }
     }
 
-    @media (max-width: 640px) {
-      .nav {
-        width: min(100% - 28px, 1120px);
+    @media print {
+      @page {
+        size: A4;
+        margin: 10mm;
       }
 
-      .brand span:last-child {
-        max-width: 160px;
-        overflow: hidden;
-        text-overflow: ellipsis;
+      body {
+        background: #fff;
       }
 
-      .nav .button {
-        min-height: 40px;
-        padding: 0 12px;
-        font-size: 13px;
+      .no-print, .panel, .source-panel, .topbar .meta, .toast {
+        display: none !important;
       }
 
-      .hero-inner,
-      .section-inner,
-      .footer-inner {
-        width: min(100% - 28px, 1120px);
-      }
-
-      h1 {
-        font-size: 38px;
-      }
-
-      .hero-proof,
-      .problem-grid,
-      .service-grid,
-      .steps,
-      .voice-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-actions {
-        flex-direction: column;
-      }
-
-      .button {
+      .app {
         width: 100%;
+        padding: 0;
       }
 
-      section {
-        padding: 64px 0;
+      .layout {
+        display: block;
       }
 
-      .proof-item,
-      .problem,
-      .service,
-      .step,
-      .voice {
-        min-height: auto;
+      .report {
+        border: 0;
+        box-shadow: none;
       }
 
-      .chart-row {
-        grid-template-columns: 78px 1fr 38px;
-        gap: 8px;
-        font-size: 12px;
+      .report-header {
+        background: #fff !important;
+        color: #000;
+        border-bottom: 2px solid #000;
+        padding: 0 0 8mm;
       }
 
-      .offer-lead,
-      .offer-item {
-        padding: 24px;
+      .row-badge {
+        border: 1px solid #000;
+        background: #fff;
       }
 
-      .footer-inner {
-        flex-direction: column;
+      .report-body {
+        padding: 7mm 0 0;
+      }
+
+      .summary-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .summary-item, .info-row dt {
+        background: #fff;
+      }
+
+      button, a.button {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav" aria-label="メインナビゲーション">
-      <a class="brand" href="#top" aria-label="Numerology Service Design">
-        <span class="brand-mark">9</span>
-        <span>Numerology Service Design</span>
-      </a>
-      <div class="nav-links">
-        <a href="#value">導入価値</a>
-        <a href="#services">進化するサービス</a>
-        <a href="#flow">導入ステップ</a>
-        <a class="button button-primary" href="#contact">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          相談する
-        </a>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>カワチ薬品 店舗情報出力</h1>
+        <div class="meta" id="sourceMeta"></div>
       </div>
-    </nav>
-  </header>
+      <a class="button secondary no-print" href="assets/kawachi_202607.xlsx" download>元Excel</a>
+    </header>
 
-  <main id="top">
-    <section class="hero" aria-label="ファーストビュー">
-      <div class="hero-inner">
-        <div>
-          <p class="eyebrow">コーチ・コンサル・カウンセラー・講師向け</p>
-          <h1>数秘術を入れると、あなたのサービスはもっと深く選ばれる。</h1>
-          <p class="hero-copy">
-            生年月日と名前から見える「資質・課題・行動パターン」を、既存のセッションや講座に重ねる。感覚的な魅力だけでなく、クライアントが自分を理解し、変化に納得できるサービスへ進化させます。
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="https://line.me/ti/p/S7ygKHxxqy">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M4 12h16M14 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              無料相談を予約する
-            </a>
-            <a class="button button-secondary" href="#services">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 3v18M5 8h14M7 16h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-              活用例を見る
-            </a>
+    <section class="layout">
+      <aside class="panel no-print" aria-label="検索条件">
+        <div class="step">
+          <label for="dateInput">1. 日にち検索</label>
+          <input id="dateInput" type="text" inputmode="numeric" value="7/22" placeholder="例: 7/22 または 2026-07-22">
+          <div class="hint">設置予定日から一致する店舗を絞り込みます。</div>
+        </div>
+
+        <div class="step">
+          <label for="storeSelect">2. 店舗名選択</label>
+          <select id="storeSelect"></select>
+          <div class="hint" id="matchHint"></div>
+        </div>
+
+        <div class="status" id="selectionStatus"></div>
+
+        <div class="toolbar">
+          <button id="printBtn" type="button">印刷 / PDF保存</button>
+          <button id="shareBtn" class="secondary" type="button">共有</button>
+          <button id="resetBtn" class="secondary wide" type="button">7/22 守谷店を表示</button>
+        </div>
+      </aside>
+
+      <section>
+        <article class="report" id="report" aria-label="店舗情報帳票">
+          <header class="report-header">
+            <div>
+              <h2 id="reportTitle"></h2>
+              <div class="row-badge" id="rowBadge"></div>
+            </div>
+            <div class="date" id="reportDate"></div>
+          </header>
+
+          <div class="report-body">
+            <div class="summary-grid" id="summaryGrid"></div>
+            <dl class="info-grid" id="infoGrid"></dl>
           </div>
-          <div class="hero-proof" aria-label="導入メリット">
-            <div class="proof-item">
-              <strong>差別化</strong>
-              <span>同業と似た提案から、個別性のある体験へ。</span>
+        </article>
+
+        <section class="source-panel no-print" aria-label="元データ確認">
+          <div class="source-head">
+            <div>
+              <h2>元データ確認</h2>
+              <div class="hint">Excelファイルには手を加えず、Sheet1の3行目見出しと4行目以降を表示しています。</div>
             </div>
-            <div class="proof-item">
-              <strong>納得感</strong>
-              <span>悩みの背景を言語化し、行動に移しやすく。</span>
-            </div>
-            <div class="proof-item">
-              <strong>継続性</strong>
-              <span>単発診断で終わらない伴走メニューへ。</span>
-            </div>
+            <input id="rawSearch" type="search" placeholder="元データ内を検索">
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="problem-band" id="value">
-      <div class="section-inner">
-        <div class="section-heading">
-          <h2>良いサービスほど、最後は「その人らしさ」の解像度で選ばれる。</h2>
-          <p>
-            スキルや実績だけでは差がつきにくい時代。数秘術は、クライアントの個性を短時間で把握し、セッションの入口から深い信頼をつくるための共通言語になります。
-          </p>
-        </div>
-        <div class="problem-grid">
-          <article class="problem">
-            <span class="number-label">1</span>
-            <h3>ヒアリングが浅いまま終わる</h3>
-            <p>本音や行動の癖にたどり着くまで時間がかかり、初回セッションの満足度にばらつきが出やすい。</p>
-          </article>
-          <article class="problem">
-            <span class="number-label">2</span>
-            <h3>提案が一般論に見える</h3>
-            <p>正しい助言でも「私のため」と感じられなければ、クライアントの行動変容につながりにくい。</p>
-          </article>
-          <article class="problem">
-            <span class="number-label">3</span>
-            <h3>継続メニューが作りにくい</h3>
-            <p>課題設定がぼんやりしていると、単発相談で終わりやすく、長期伴走の理由を提示しづらい。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="solution">
-      <div class="section-inner split">
-        <div>
-          <p class="eyebrow">Numerology Method</p>
-          <h2>数秘術は「占い」ではなく、サービス設計の補助線として使えます。</h2>
-          <p>
-            スピリチュアル、アクシス、テーマ、ウィッシュなどの数を読み解き、クライアントの強み・恐れ・決断傾向・学び方に変換。あなたの専門性に重ねることで、より立体的な支援ができます。
-          </p>
-          <p class="quote">
-            「なぜその人は動けないのか」「どんな言葉なら届くのか」「何を伸ばすと成果が出やすいのか」を、セッション前から仮説化できます。
-          </p>
-        </div>
-        <div class="insight-panel" aria-label="数秘術インサイト例">
-          <div class="chart">
-            <div class="chart-row">
-              <span>資質理解</span>
-              <div class="bar teal"><span></span></div>
-              <strong>84</strong>
-            </div>
-            <div class="chart-row">
-              <span>動機設計</span>
-              <div class="bar gold"><span></span></div>
-              <strong>72</strong>
-            </div>
-            <div class="chart-row">
-              <span>課題発見</span>
-              <div class="bar coral"><span></span></div>
-              <strong>66</strong>
-            </div>
-            <div class="chart-row">
-              <span>継続提案</span>
-              <div class="bar violet"><span></span></div>
-              <strong>78</strong>
-            </div>
+          <div class="table-wrap">
+            <table id="rawTable"></table>
           </div>
-          <p class="quote">
-            例：アクシス「3」のクライアントには、完璧な計画よりも表現・試行・小さな発信から成果導線を作る。
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="services">
-      <div class="section-inner">
-        <div class="section-heading">
-          <h2>既存サービスは、数秘術でこんなふうに進化します。</h2>
-          <p>
-            あなたの専門領域を置き換える必要はありません。数秘術は、理解の入口・提案の根拠・継続のストーリーを強くするレイヤーです。
-          </p>
-        </div>
-        <div class="service-grid">
-          <article class="service">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 20c4-2.4 7-5.5 7-9.4A7 7 0 0 0 5 10.6C5 14.5 8 17.6 12 20Z" stroke="currentColor" stroke-width="2"/>
-                <path d="M9 11h6M12 8v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3>コーチング：行動変容の設計が個別化する</h3>
-            <p>目標設定だけでなく、本人が動きやすい問い・励まし方・振り返り方を数秘から設計。納得感のある伴走プランにできます。</p>
-          </article>
-          <article class="service">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M4 19V5m0 14h16M8 16V9m5 7V6m5 10v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3>コンサル：提案が「その人仕様」になる</h3>
-            <p>ビジネス戦略や発信設計に、資質・意思決定傾向・疲弊ポイントを反映。無理なく続く実行計画として提案できます。</p>
-          </article>
-          <article class="service">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 11a5 5 0 0 1 10 0c0 4-5 8-5 8s-5-4-5-8Z" stroke="currentColor" stroke-width="2"/>
-                <path d="M10 11h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3>カウンセリング：自己受容の言語が増える</h3>
-            <p>悩みや繰り返すパターンを責めずに見つめる材料に。クライアントが自分を理解し直すきっかけを作れます。</p>
-          </article>
-          <article class="service">
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 6h14v12H5z" stroke="currentColor" stroke-width="2"/>
-                <path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3>講座・ティーチング：学び方までサポートする</h3>
-            <p>理解の早いポイント、つまずきやすい癖、成果が出る練習法を提示。受講生ごとのフォローがしやすくなります。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="dark-band" id="flow">
-      <div class="section-inner">
-        <div class="section-heading">
-          <h2>導入は、今あるサービスを壊さずに始められます。</h2>
-          <p>
-            数秘術を前面に出すだけでなく、裏側の診断・初回特典・継続メニュー・高単価プログラムの一部として組み込めます。
-          </p>
-        </div>
-        <div class="steps">
-          <article class="step">
-            <div class="step-number">01</div>
-            <h3>診断軸を決める</h3>
-            <p>誰に何を届けるサービスなのかを整理し、使う数秘の要素を絞ります。</p>
-          </article>
-          <article class="step">
-            <div class="step-number">02</div>
-            <h3>セッションに接続</h3>
-            <p>初回ヒアリング、事前シート、提案書、ワークに自然に組み込みます。</p>
-          </article>
-          <article class="step">
-            <div class="step-number">03</div>
-            <h3>メニュー化する</h3>
-            <p>数秘診断付きセッション、継続伴走、講座特典などに変換します。</p>
-          </article>
-          <article class="step">
-            <div class="step-number">04</div>
-            <h3>発信に落とす</h3>
-            <p>選ばれる理由として、世界観・事例・言葉づかいを整えます。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="offer">
-      <div class="section-inner">
-        <div class="offer-box">
-          <div class="offer-lead">
-            <p class="eyebrow">For Your Business</p>
-            <h2>数秘術導入で作れる独自メニュー例</h2>
-            <p>
-              既存サービスにひとつ加えるだけでも、体験価値と提案の見せ方が変わります。
-            </p>
-          </div>
-          <div class="offer-list">
-            <div class="offer-item">
-              <span class="check">✓</span>
-              <div>
-                <h3>数秘プロファイル付き初回セッション</h3>
-                <p>初回から深い自己理解に入り、継続提案まで自然につなげる入口商品。</p>
-              </div>
-            </div>
-            <div class="offer-item">
-              <span class="check">✓</span>
-              <div>
-                <h3>才能と課題を可視化する診断レポート</h3>
-                <p>セッション後も読み返せる資料として、満足度と紹介率を高めます。</p>
-              </div>
-            </div>
-            <div class="offer-item">
-              <span class="check">✓</span>
-              <div>
-                <h3>数秘別の目標達成ロードマップ</h3>
-                <p>行動計画をタイプ別に調整し、クライアントの継続実行を支えます。</p>
-              </div>
-            </div>
-            <div class="offer-item">
-              <span class="check">✓</span>
-              <div>
-                <h3>講座生向けパーソナルフォロー</h3>
-                <p>受講生の学び方やつまずきに合わせた声かけで、成果体験を増やします。</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="voices">
-      <div class="section-inner">
-        <div class="section-heading">
-          <h2>伝わり方も、売り方も変わります。</h2>
-          <p>
-            数秘術は神秘性だけで売るものではありません。クライアントが「自分のことをわかってもらえた」と感じる体験設計にすることで、専門サービスの価値が伝わりやすくなります。
-          </p>
-        </div>
-        <div class="voice-grid">
-          <article class="voice">
-            <h3>初回の会話が深くなる</h3>
-            <p>質問だけでは出てこない前提や思い込みを、数秘の切り口から自然に扱えます。</p>
-            <small>Session Quality</small>
-          </article>
-          <article class="voice">
-            <h3>商品説明に独自性が出る</h3>
-            <p>「誰にでも同じ」ではなく、資質に合わせて成果まで導くサービスとして見せられます。</p>
-            <small>Brand Position</small>
-          </article>
-          <article class="voice">
-            <h3>継続の理由が明確になる</h3>
-            <p>数のテーマに沿って成長段階を設計でき、単発から長期伴走へつなげやすくなります。</p>
-            <small>Client Journey</small>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta" id="contact">
-      <div class="section-inner">
-        <h2>あなたの専門性に、数秘術という「深く届く入口」を。</h2>
-        <p>
-          コーチング、コンサル、カウンセリング、講座。今あるサービスを活かしながら、数秘術をどう組み込めるか一緒に設計します。
-        </p>
-        <div class="hero-actions" style="justify-content:center">
-          <a class="button button-primary" href="https://line.me/ti/p/S7ygKHxxqy">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-              <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            無料相談を予約する
-          </a>
-          <a class="button button-secondary" href="#value">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            もう一度読む
-          </a>
-        </div>
-      </div>
+        </section>
+      </section>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span>Numerology Service Design</span>
-      <span>数秘術を、選ばれるサービス体験へ。</span>
-    </div>
-  </footer>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const data = window.KAWACHI_DATA;
+    const rows = data.rows;
+
+    const fields = [
+      ["カワチ様店舗番号", "カワチ様店舗番号"],
+      ["薬局住所", "薬局住所"],
+      ["TEL", "TEL"],
+      ["閉店時間", "閉店時間"],
+      ["店舗構成", "店舗構成"],
+      ["現在PC台数", "現在PC台数"],
+      ["現在Actianver", "現在Actianver"],
+      ["入替後PC台数", "入替後PC台数"],
+      ["人員", "人員"],
+      ["Actian入替必要有無", "Actian入替必要有無"],
+      ["店舗IP第１～第３", "店舗IP第１～第３"],
+      ["DB場所（SV/WG親機)", "DB場所（SV/WG親機)"],
+      ["DB場所のIP（SV/WG親機)", "DB場所のIP（SV/WG親機)"],
+      ["自動BKPC名", "自動BKPC名"],
+      ["PCIP1", "PCIP1"],
+      ["PCIP2", "PCIP2"],
+      ["PCIP3", "PCIP3"],
+      ["PCIP4", "PCIP4"],
+      ["PCIP5", "PCIP5"],
+      ["PCIP6", "PCIP6"],
+      ["PCIP7", "PCIP7"]
+    ];
+
+    const summaryFields = [
+      ["店舗番号", "カワチ様店舗番号"],
+      ["TEL", "TEL"],
+      ["閉店時間", "閉店時間"],
+      ["入替後PC", "入替後PC台数"]
+    ];
+
+    const els = {
+      sourceMeta: document.getElementById("sourceMeta"),
+      dateInput: document.getElementById("dateInput"),
+      storeSelect: document.getElementById("storeSelect"),
+      matchHint: document.getElementById("matchHint"),
+      selectionStatus: document.getElementById("selectionStatus"),
+      reportTitle: document.getElementById("reportTitle"),
+      rowBadge: document.getElementById("rowBadge"),
+      reportDate: document.getElementById("reportDate"),
+      summaryGrid: document.getElementById("summaryGrid"),
+      infoGrid: document.getElementById("infoGrid"),
+      rawSearch: document.getElementById("rawSearch"),
+      rawTable: document.getElementById("rawTable"),
+      toast: document.getElementById("toast")
+    };
+
+    function normalizeDate(input) {
+      const text = String(input || "").trim();
+      if (!text) return "";
+      const iso = text.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+      if (iso) {
+        return `${iso[1]}-${iso[2].padStart(2, "0")}-${iso[3].padStart(2, "0")}`;
+      }
+      const short = text.match(/^(\d{1,2})[-/](\d{1,2})$/);
+      if (short) {
+        return `2026-${short[1].padStart(2, "0")}-${short[2].padStart(2, "0")}`;
+      }
+      return text;
+    }
+
+    function displayDate(iso) {
+      const match = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      return match ? `${match[1]}/${Number(match[2])}/${Number(match[3])}` : iso;
+    }
+
+    function valueOrBlank(value) {
+      return value ? value : "";
+    }
+
+    function valueHtml(value) {
+      return value ? escapeHtml(value) : '<span class="empty">未記入</span>';
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function excelColumn(index) {
+      let n = index;
+      let label = "";
+      while (n > 0) {
+        const mod = (n - 1) % 26;
+        label = String.fromCharCode(65 + mod) + label;
+        n = Math.floor((n - mod) / 26);
+      }
+      return label;
+    }
+
+    function matchedRows() {
+      const target = normalizeDate(els.dateInput.value);
+      return rows.filter(row => row["設置予定日"] === target);
+    }
+
+    function populateStores(preferredName) {
+      const matches = matchedRows();
+      const source = matches.length ? matches : rows;
+      els.storeSelect.innerHTML = source.map(row => {
+        const selected = row["薬局名"] === preferredName ? " selected" : "";
+        return `<option value="${row.excelRow}"${selected}>${escapeHtml(row["薬局名"])}（Excel ${row.excelRow}行目）</option>`;
+      }).join("");
+
+      els.matchHint.textContent = matches.length
+        ? `${displayDate(normalizeDate(els.dateInput.value))} は ${matches.length} 店舗あります。`
+        : "一致する日付がないため、全店舗を表示しています。";
+
+      if (preferredName) {
+        const option = [...els.storeSelect.options].find(opt => {
+          const row = rows.find(item => String(item.excelRow) === opt.value);
+          return row && row["薬局名"] === preferredName;
+        });
+        if (option) els.storeSelect.value = option.value;
+      }
+    }
+
+    function selectedRow() {
+      return rows.find(row => String(row.excelRow) === els.storeSelect.value) || rows[0];
+    }
+
+    function renderReport() {
+      const row = selectedRow();
+      els.reportTitle.textContent = row["薬局名"];
+      els.rowBadge.textContent = `Excel ${row.excelRow}行目 / B列: ${row["薬局名"]}`;
+      els.reportDate.textContent = `設置予定日 ${displayDate(row["設置予定日"])}`;
+      els.selectionStatus.textContent = `${row["薬局名"]} の情報を表示中です。`;
+
+      els.summaryGrid.innerHTML = summaryFields.map(([label, key]) => `
+        <div class="summary-item">
+          <span>${escapeHtml(label)}</span>
+          <strong>${valueHtml(row[key])}</strong>
+        </div>
+      `).join("");
+
+      els.infoGrid.innerHTML = fields.map(([label, key]) => `
+        <div class="info-row">
+          <dt>${escapeHtml(label)}</dt>
+          <dd>${valueHtml(row[key])}</dd>
+        </div>
+      `).join("");
+
+      renderRawTable();
+    }
+
+    function renderRawTable() {
+      const query = els.rawSearch.value.trim().toLowerCase();
+      const active = selectedRow();
+      const filtered = data.rawRows.filter(row => {
+        if (row.excelRow === active.excelRow) return true;
+        if (!query) return true;
+        return row.cells.some(cell => String(cell).toLowerCase().includes(query));
+      });
+
+      const header = ["行", ...data.headers].map((headerText, index) => {
+        if (index === 0) return "<th>行</th>";
+        const label = headerText || "空欄";
+        return `<th>${excelColumn(index)}:${escapeHtml(label)}</th>`;
+      }).join("");
+
+      const body = filtered.map(row => {
+        const selectedClass = row.excelRow === active.excelRow ? ' class="selected-source"' : "";
+        const cells = row.cells.map(cell => `<td>${escapeHtml(cell)}</td>`).join("");
+        return `<tr${selectedClass}><td>${row.excelRow}</td>${cells}</tr>`;
+      }).join("");
+
+      els.rawTable.innerHTML = `<thead><tr>${header}</tr></thead><tbody>${body}</tbody>`;
+    }
+
+    function currentShareText() {
+      const row = selectedRow();
+      const lines = [
+        `店舗名: ${row["薬局名"]}`,
+        `Excel行: ${row.excelRow}`,
+        `設置予定日: ${displayDate(row["設置予定日"])}`,
+        ...fields.map(([label, key]) => `${label}: ${valueOrBlank(row[key]) || "未記入"}`)
+      ];
+      return lines.join("\n");
+    }
+
+    function showToast(message) {
+      els.toast.textContent = message;
+      els.toast.classList.add("show");
+      window.setTimeout(() => els.toast.classList.remove("show"), 1800);
+    }
+
+    async function shareReport() {
+      const text = currentShareText();
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "カワチ薬品 店舗情報", text });
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
+      await navigator.clipboard.writeText(text);
+      showToast("共有用テキストをコピーしました。");
+    }
+
+    els.sourceMeta.textContent = `${data.sourceFile} / ${data.sheet} / データ ${rows.length}件`;
+
+    els.dateInput.addEventListener("input", () => {
+      const current = selectedRow();
+      populateStores(current && current["薬局名"]);
+      renderReport();
+    });
+
+    els.storeSelect.addEventListener("change", renderReport);
+    els.rawSearch.addEventListener("input", renderRawTable);
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("shareBtn").addEventListener("click", shareReport);
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      els.dateInput.value = "7/22";
+      populateStores("カワチ薬局守谷店");
+      renderReport();
+    });
+
+    populateStores("カワチ薬局守谷店");
+    renderReport();
+  </script>
 </body>
 </html>
